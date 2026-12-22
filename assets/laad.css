@@ -1,0 +1,6 @@
+/* laadscherm */
+.laad { display: none; }
+.laadt .laad, .opent .laad { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; pointer-events: none; overflow: hidden; }
+.laadt .laad { pointer-events: auto; touch-action: none; }
+.laadt body { overflow: hidden; }
+.laad .hout { position: absolute; inset: 0; background: #35210f; -webkit-mask: radial-gradient(circle at 50% 50%, transparent var(--gat, 0px), #000 calc(var(--gat, 0px) + 1px)); mask: radial-gradient(circle at 50% 50%, transparent var(--gat, 0px), #000 calc(var(--gat, 0px) + 1px)); } .poort { position: absolute; left: 50%; top: 50%; width: min(74vw, 66vh); aspect-ratio: 1; transform: translate(-50%, -50%) scale(var(--gr, 1)); } .poort svg { width: 100%; height: 100%; display: block; } .poort canvas { position: absolute; inset: 14%; width: 72%; height: 72%; transition: opacity .2s; } .opent .poort canvas { opacity: 0; }

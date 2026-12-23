@@ -19,14 +19,14 @@
   --perkament: #F0DBB0;
   --zeegroen: #146861;
   --zeegroen-fel: #1C8A80;
-  --zeegroen-licht: #8FD6CC;
+  --zeegroen-licht: #2B9A8E;
   --ijzer: #2B2826;
   --ijzer-licht: #B9B2A6;
   --inkt: #1E140C;
   --wit: #FFFFFF;
   --kop: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
   --tekst: "Bitter", Georgia, "Times New Roman", serif;
-  --nerf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2400' height='366'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.00125 0.11202' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.29 0 0 0 0 0.16 0 0 0 0 0.06 1.5 0 0 0 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --nerf: url("img/hout.webp");
   --vlecht: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='40' viewBox='0 0 24 40'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M4 0 C4 10 20 10 20 20 S4 30 4 40' stroke='%231E140C' stroke-width='8'/%3E%3Cpath d='M4 0 C4 10 20 10 20 20 S4 30 4 40' stroke='%23F0DBB0' stroke-width='4.5'/%3E%3Cpath d='M20 0 C20 10 4 10 4 20 S20 30 20 40' stroke='%231E140C' stroke-width='8'/%3E%3Cpath d='M20 0 C20 10 4 10 4 20 S20 30 20 40' stroke='%23F0DBB0' stroke-width='4.5'/%3E%3C/g%3E%3C/svg%3E");
   --vlecht-plat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='18' viewBox='0 0 40 18'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M0 4 C10 4 10 14 20 14 S30 4 40 4' stroke='%231E140C' stroke-width='6'/%3E%3Cpath d='M0 4 C10 4 10 14 20 14 S30 4 40 4' stroke='%23146861' stroke-width='3'/%3E%3Cpath d='M0 14 C10 14 10 4 20 4 S30 14 40 14' stroke='%231E140C' stroke-width='6'/%3E%3Cpath d='M0 14 C10 14 10 4 20 4 S30 14 40 14' stroke='%23146861' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E");
   color-scheme: light;
@@ -41,11 +41,8 @@ body {
   font-size: 1.02rem;
   line-height: 1.6;
   background-color: var(--hout);
-  background-image:
-    var(--nerf),
-    repeating-linear-gradient(180deg, transparent 0 119px, rgba(74,47,24,.75) 119px 121px, rgba(255,236,200,.35) 121px 122px),
-    repeating-linear-gradient(180deg, #C99D69 0 122px, #B78955 122px 244px, #D0A774 244px 366px);
-  background-size: 2400px 366px, auto, auto;
+  background-image: var(--nerf);
+  background-size: 2400px 366px;
   padding-bottom: 84px;
   overflow-x: hidden;
 }
@@ -64,14 +61,14 @@ a { color: inherit; }
 
 /* ---------- kopbalk ---------- */
 .kopbalk { background: var(--hout-diep); color: var(--perkament); border-bottom: 4px solid var(--ijzer); font-size: .86rem; position: relative; }
-.kopbalk::after { content: ""; position: absolute; left: 0; right: 0; bottom: -22px; height: 18px; background: var(--vlecht-plat) repeat-x; background-size: 40px 18px; z-index: 2; }
+.kopbalk::after { content: ""; position: absolute; left: 0; right: 0; bottom: -22px; height: 18px; background: var(--vlecht-plat) round no-repeat; background-size: 40px 18px; z-index: 2; }
 .kopbalk .wrap { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; align-items: center; padding-block: .55rem; }
 .kopbalk a { text-decoration: none; }
 .kopbalk a:hover { text-decoration: underline; }
 .status { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; }
 .status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #8B7A69; }
-.status.open::before { background: var(--zeegroen-licht); box-shadow: 0 0 0 4px rgba(143,214,204,.25); animation: vuur 2.4s ease-in-out infinite; }
-@keyframes vuur { 50% { box-shadow: 0 0 0 7px rgba(143,214,204,.1); } }
+.status.open::before { background: var(--zeegroen-licht); box-shadow: 0 0 0 4px rgba(43,154,142,.25); animation: vuur 2.4s ease-in-out infinite; }
+@keyframes vuur { 50% { box-shadow: 0 0 0 7px rgba(43,154,142,.1); } }
 
 /* ---------- held ---------- */
 .held { position: relative; padding-block: 3rem 2.6rem; overflow: hidden; }
@@ -143,15 +140,22 @@ a { color: inherit; }
 
 /* ---------- schildmuur ---------- */
 .schildmuur {
-  height: 74px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px 6px;
+  height: 74px; overflow: hidden;
+  padding-inline: 6px;
   margin-block: .4rem;
-  background:
-    radial-gradient(circle at 37px 37px, #D8D1C6 0 5px, var(--ijzer) 5.5px 9px, transparent 9.5px) 0 0 / 74px 74px repeat-x,
-    radial-gradient(circle at 37px 37px, var(--zeegroen) 0 27px, var(--ijzer) 27.5px 34px, transparent 34.5px) 0 0 / 148px 74px repeat-x,
-    radial-gradient(circle at 37px 37px, var(--hout-donker) 0 27px, var(--ijzer) 27.5px 34px, transparent 34.5px) 74px 0 / 148px 74px repeat-x,
-    repeating-conic-gradient(from 0deg at 37px 37px, rgba(255,255,255,.08) 0 30deg, transparent 30deg 60deg) 0 0 / 74px 74px repeat-x;
-  filter: drop-shadow(0 6px 0 rgba(46,30,16,.35));
 }
+.schildmuur i {
+  flex: none; width: 68px; height: 68px; border-radius: 50%;
+  --kleur: var(--zeegroen);
+  background:
+    radial-gradient(circle, #D8D1C6 0 5px, var(--ijzer) 5.5px 9px, transparent 9.5px),
+    radial-gradient(circle, transparent 0 26.5px, var(--ijzer) 27.5px),
+    repeating-conic-gradient(rgba(255,255,255,.1) 0 30deg, transparent 0 60deg),
+    var(--kleur);
+  box-shadow: 0 6px 0 rgba(46,30,16,.35);
+}
+.schildmuur i:nth-child(even) { --kleur: var(--hout-donker); }
 
 /* ---------- stam + takken ---------- */
 .boom { position: relative; max-width: 1240px; margin-inline: auto; }
@@ -160,7 +164,7 @@ a { color: inherit; }
   position: absolute; top: 0; bottom: 0;
   left: max(14px, env(safe-area-inset-left, 0px));
   width: 24px;
-  background: var(--vlecht) repeat-y;
+  background: var(--vlecht) no-repeat round;
   background-size: 24px 40px;
 }
 .schildmuur { position: relative; z-index: 1; }
@@ -212,7 +216,7 @@ a { color: inherit; }
 }
 .muur::before {
   content: ""; position: absolute; left: -3px; right: -3px; top: -3px; height: 18px;
-  background: var(--vlecht-plat) repeat-x; background-size: 40px 18px;
+  background: var(--vlecht-plat) round no-repeat; background-size: 40px 18px;
   border-bottom: 3px solid var(--ijzer);
 }
 .muur::after {
@@ -257,7 +261,7 @@ a { color: inherit; }
   box-shadow: 3px 3px 0 var(--ijzer);
 }
 .spellenkast li:nth-child(3n+2) { background: var(--wit); }
-.spellenkast li:nth-child(4n+3) { background: var(--zeegroen-licht); }
+.spellenkast li:nth-child(4n+3) { background: var(--zeegroen); color: var(--wit); }
 .spellenkast li:nth-child(odd) { transform: rotate(-1.4deg); }
 
 .rooster { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -324,7 +328,7 @@ a { color: inherit; }
 .voet-naam span { color: var(--zeegroen-licht); }
 .voet p { margin: 0; }
 .voet-links { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
-.voet-links a { color: var(--zeegroen-licht); text-underline-offset: 3px; }
+.voet-links a { color: var(--perkament); text-underline-offset: 3px; }
 .voet-klein { font-size: .78rem; color: #BFA98E; }
 
 /* ---------- vaste balk gsm ---------- */
